@@ -1,0 +1,36 @@
+ /******************************************************************************
+ *
+ * Module: Temperature Sensor
+ *
+ * File Name: lm35_sensor.h
+ *
+ * Description: source file for the LM35 Temperature Sensor driver
+ *
+ * Author: Mohamed Tarek
+ *
+ *******************************************************************************/
+
+#include "lm35_sensor.h"
+#include "adc.h"
+#include <util/delay.h>
+
+/*
+ * Description :
+ * Function responsible for calculate the temperature from the ADC digital value.
+ */
+uint8 LM35_getTemperature(void)
+{
+	uint8 temp_value = 0;
+
+	/* Read ADC channel where the temperature sensor is connected */
+	uint16 result=ADC_readChannel(LM35_SENSOR_CHANNEL_ID);
+
+	_delay_ms(5);
+
+	/* Calculate the temperature from the ADC value*/
+	temp_value = (uint8)(((uint32)result*LM35_SENSOR_MAX_TEMPERATURE*ADC_REF_VOLT_VALUE)/(ADC_MAXIMUM_VALUE*LM35_SENSOR_MAX_VOLT_VALUE));
+
+	return temp_value;
+}
+
+
